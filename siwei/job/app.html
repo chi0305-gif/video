@@ -1,0 +1,614 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>四維職人體驗</title>
+<style>
+:root{
+  --red:#C42628; --green:#006838; --gold:#F0AA1E; --blue:#2E6FC8; --ink:#2D2828; --soft:#786E69;
+  --cream:#FFF8EC; --paper:#FFFDF8;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+html,body{margin:0;height:100%;background:#2b1d1d;overflow:hidden;touch-action:none;
+  font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Heiti TC","WenQuanYi Zen Hei",sans-serif;color:var(--ink)}
+#app{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);overflow:hidden;background:var(--cream);
+  border-radius:0}
+.screen{position:absolute;inset:0;display:none}
+.screen.on{display:block}
+button{font-family:inherit;border:0;cursor:pointer;color:inherit}
+.btn{background:var(--red);color:#fff;font-size:1.5rem;font-weight:700;padding:.7rem 2.2rem;border-radius:3rem;
+  box-shadow:0 .35rem 0 #8e1a1c;transition:transform .08s}
+.btn:active{transform:translateY(.3rem);box-shadow:0 .05rem 0 #8e1a1c}
+.btn.green{background:var(--green);box-shadow:0 .35rem 0 #00401f}
+.btn.ghost{background:#fff;color:var(--red);box-shadow:0 .35rem 0 #e0d4c8}
+.sticker{display:inline-block;background:#fff;border:.25rem solid var(--red);border-radius:1rem;padding:.4rem 1.2rem;
+  box-shadow:.4rem .5rem 0 rgba(0,0,0,.18);transform:rotate(-3deg);font-weight:700}
+@keyframes popIn{0%{transform:scale(0) rotate(-8deg)}70%{transform:scale(1.12) rotate(2deg)}100%{transform:scale(1) rotate(var(--r,0deg))}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-.4rem)}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-.6rem)}40%,80%{transform:translateX(.6rem)}}
+@keyframes glow{0%,100%{box-shadow:0 0 0 .2rem rgba(240,170,30,.0),0 .5rem 0 rgba(0,0,0,.15)}50%{box-shadow:0 0 0 .5rem rgba(240,170,30,.65),0 .5rem 0 rgba(0,0,0,.15)}}
+.shake{animation:shake .4s}
+
+/* ---------- 封面：招生手冊 ---------- */
+#cover{background:linear-gradient(#ffe9d4,#ffd5c4)}
+#book{position:absolute;left:12%;top:20%;width:76%;height:56%;perspective:2000px}
+#book .page{position:absolute;inset:0;background:var(--paper);border-radius:.6rem;box-shadow:0 1rem 2rem rgba(0,0,0,.2);
+  background-image:repeating-linear-gradient(transparent 0 2.4rem,#dbe8f4 2.4rem 2.55rem)}
+#book .front{position:absolute;inset:0;background:var(--red);border-radius:.6rem;transform-origin:left center;
+  transition:transform 1.1s cubic-bezier(.6,.05,.3,1);display:flex;flex-direction:column;align-items:center;justify-content:center;
+  color:#fff;box-shadow:inset -1rem 0 1.5rem rgba(0,0,0,.18),0 1rem 2rem rgba(0,0,0,.25);backface-visibility:hidden}
+#book.open .front{transform:rotateY(-165deg)}
+#book .front img{width:52%;background:#fff;border-radius:50%;padding:6%}
+#book .front h1{font-size:3.1rem;margin:1.2rem 0 .2rem;letter-spacing:.2rem}
+#book .front p{font-size:1.3rem;margin:0;opacity:.9}
+#coverTitle{position:absolute;top:6%;width:100%;text-align:center}
+#coverTitle .sticker{font-size:2rem;color:var(--red)}
+#tapHint{position:absolute;bottom:9%;width:100%;text-align:center;font-size:1.6rem;font-weight:700;color:var(--red);animation:bob 1.2s infinite}
+#coverKids img{position:absolute;bottom:12%;height:20%;animation:bob 1.6s infinite}
+
+/* ---------- 校園地圖 ---------- */
+#map{background:linear-gradient(#7cc8ff 0%,#d6f1ff 30%,#9fd9a0 30.5%,#86cc8a 100%)}
+#map .mtn{position:absolute;left:-5%;top:17%;width:110%;height:14%}
+#mapHead{position:absolute;top:1.6%;left:4%;right:4%;display:flex;align-items:center;gap:.8rem}
+#mapHead img{height:3.6rem;background:#fff;border-radius:50%;padding:.25rem}
+#mapHead h2{margin:0;font-size:2rem;color:var(--red);text-shadow:0 .15rem 0 #fff}
+#found{margin-left:auto;background:#fff;border-radius:2rem;padding:.35rem 1rem;font-size:1.15rem;font-weight:700;color:var(--green);box-shadow:0 .25rem 0 rgba(0,0,0,.12)}
+#mapTip{position:absolute;top:9.5%;width:100%;text-align:center}
+#mapTip .sticker{font-size:1.35rem;color:var(--ink);--r:-2deg;animation:popIn .5s both}
+.zone{position:absolute;left:3%;right:3%;border-radius:1.2rem;background:rgba(255,255,255,.35)}
+.zone .zl{position:absolute;left:1rem;top:-1.1rem;font-size:1.1rem;font-weight:700;color:#fff;padding:.15rem .8rem;border-radius:1rem}
+.bld{position:absolute;width:29%;height:15.5%;display:flex;flex-direction:column;align-items:center;animation:popIn .5s both}
+.bld .roof{width:100%;height:24%;clip-path:polygon(50% 0,100% 100%,0 100%)}
+.bld .body{width:86%;flex:1;background:#fffaf0;border-radius:0 0 .7rem .7rem;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  box-shadow:0 .5rem 0 rgba(0,0,0,.15);position:relative}
+.bld .ic{font-size:2.6rem;line-height:1}
+.bld .nm{font-size:1.25rem;font-weight:700;margin-top:.2rem}
+.bld .tag{position:absolute;top:-.9rem;right:-.6rem;font-size:.95rem;font-weight:700;color:#fff;background:var(--gold);padding:.15rem .6rem;border-radius:1rem;transform:rotate(6deg)}
+.bld.play .body{animation:glow 1.6s infinite}
+.bld .done{position:absolute;bottom:-.8rem;font-size:1.05rem;color:var(--gold);letter-spacing:.1rem;background:#fff;border-radius:1rem;padding:0 .5rem}
+.hid{position:absolute;height:5.2%;opacity:.98}
+.hid.got{filter:drop-shadow(0 0 .4rem gold)}
+.burst{position:absolute;font-size:1.6rem;font-weight:700;color:var(--gold);pointer-events:none;animation:up 1s forwards;text-shadow:0 .1rem 0 #fff}
+@keyframes up{to{transform:translateY(-3rem);opacity:0}}
+#guide{position:absolute;right:3%;bottom:2.5%;width:34%;height:20%}
+#guide img{position:absolute;bottom:0;height:78%;animation:bob 1.8s infinite}
+#bubble{position:absolute;right:3%;bottom:22.5%;width:31%;background:#fff;border-radius:1.2rem;padding:.7rem 1rem;font-size:1.2rem;font-weight:700;
+  box-shadow:0 .3rem 0 rgba(0,0,0,.12)}
+#bubble:after{content:"";position:absolute;right:45%;bottom:-1rem;border:.6rem solid transparent;border-top-color:#fff}
+#toResult{position:absolute;left:4%;bottom:3.5%}
+
+/* ---------- 卡片（說明、介紹、結果） ---------- */
+#modal{position:absolute;inset:0;background:rgba(40,25,25,.55);display:none;align-items:center;justify-content:center;z-index:20}
+#modal.on{display:flex}
+.card{width:84%;background:#fff;border-radius:1.6rem;padding:1.6rem 1.8rem;text-align:center;box-shadow:0 1rem 0 rgba(0,0,0,.18);animation:popIn .4s both;--r:0deg}
+.card .big{font-size:4rem;line-height:1.1}
+.card h3{font-size:2rem;margin:.4rem 0;color:var(--red)}
+.card p{font-size:1.3rem;line-height:1.6;margin:.5rem 0}
+.card .how{background:var(--cream);border-radius:1rem;padding:.8rem 1rem;text-align:left;font-size:1.2rem;line-height:1.7}
+.card .row{display:flex;gap:1rem;justify-content:center;margin-top:1.2rem;flex-wrap:wrap}
+.card .src{font-size:.9rem;color:var(--soft)}
+.stars{font-size:3rem;letter-spacing:.3rem;color:var(--gold)}
+.stars .off{color:#e6ddd4}
+
+/* ---------- 遊戲共用 ---------- */
+#game{background:var(--cream)}
+#gHead{position:absolute;top:0;left:0;right:0;height:11%;background:var(--red);color:#fff;display:flex;align-items:center;padding:0 4%;gap:1rem}
+#gHead .t{font-size:1.7rem;font-weight:700}
+#gHead .sc{margin-left:auto;font-size:1.5rem;font-weight:700;background:#fff;color:var(--red);border-radius:2rem;padding:.2rem 1rem}
+#gQuit{background:rgba(255,255,255,.2);color:#fff;font-size:1.1rem;padding:.4rem .9rem;border-radius:2rem}
+#tbar{position:absolute;top:11%;left:0;right:0;height:1.6%;background:#f1e3d6}
+#tfill{height:100%;background:var(--gold);width:100%}
+#gArea{position:absolute;top:12.6%;left:0;right:0;bottom:0}
+#gMsg{position:absolute;top:16%;width:100%;text-align:center;pointer-events:none;z-index:5}
+#gMsg .sticker{font-size:2rem;color:var(--green);border-color:var(--green);animation:popIn .35s both;--r:-3deg}
+#count{position:absolute;inset:0;display:none;align-items:center;justify-content:center;font-size:9rem;font-weight:900;color:var(--red);z-index:9;
+  background:rgba(255,248,236,.85);text-shadow:0 .5rem 0 #fff}
+
+/* 電機 */
+.wireTip{position:absolute;top:2%;width:100%;text-align:center;font-size:1.25rem;line-height:1.6}
+#wireSvg{position:absolute;left:0;top:9%;width:100%;height:74%}
+.legend{position:absolute;bottom:3%;width:100%;text-align:center;font-size:1.1rem;color:var(--soft)}
+
+/* 資訊 */
+#maze{position:absolute;left:18%;top:3%;width:64%;aspect-ratio:1;display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(5,1fr);gap:.35rem;background:#e9ddd0;padding:.35rem;border-radius:1rem}
+#maze div{background:#fff;border-radius:.5rem;display:flex;align-items:center;justify-content:center;font-size:2.2rem;min-height:0;overflow:hidden}
+#maze div.w{background:#7b6f68}
+#robot{position:absolute;font-size:3rem;transition:left .28s,top .28s;pointer-events:none}
+#prog{position:absolute;left:5%;right:5%;top:62%;min-height:9%;background:#fff;border:.2rem dashed #d8c9bb;border-radius:1rem;padding:.5rem;display:flex;flex-wrap:wrap;gap:.35rem;align-content:flex-start}
+#prog span.c{font-size:1.8rem;background:var(--blue);color:#fff;border-radius:.5rem;width:3rem;height:3rem;display:flex;align-items:center;justify-content:center}
+#prog span.c.cur{background:var(--gold)}
+#progHint{color:var(--soft);font-size:1.15rem;padding:.5rem}
+#pad{position:absolute;left:5%;right:5%;bottom:4%;display:flex;gap:.6rem;justify-content:center}
+#pad button{font-size:2.2rem;width:5rem;height:5rem;border-radius:1rem;background:var(--blue);color:#fff;box-shadow:0 .35rem 0 #1d4c8e}
+#pad button.run{background:var(--green);box-shadow:0 .35rem 0 #00401f;width:6.5rem;font-size:1.6rem;font-weight:700}
+#pad button.clr{background:#9b8f88;box-shadow:0 .35rem 0 #6c625c;font-size:1.6rem}
+
+/* 餐飲 */
+#ticket{position:absolute;left:5%;top:3%;width:38%;background:#fff;border-radius:1rem;padding:.8rem;box-shadow:0 .4rem 0 rgba(0,0,0,.12);border-top:.6rem solid var(--green)}
+#ticket h4{margin:0 0 .4rem;font-size:1.3rem;color:var(--green)}
+#ticket ol{margin:0;padding-left:1.6rem;font-size:1.25rem;line-height:1.75}
+#ticket li.ok{color:#bbb;text-decoration:line-through}
+#plate{position:absolute;right:5%;top:3%;width:50%;height:52%;display:flex;flex-direction:column-reverse;align-items:center;justify-content:flex-start;padding-bottom:1.2rem}
+#plate:after{content:"";position:absolute;bottom:0;left:5%;right:5%;height:1.4rem;background:#e8e0d8;border-radius:50%}
+.layer{width:80%;border-radius:.6rem;margin-top:-.15rem;z-index:1;animation:drop .25s both}
+@keyframes drop{from{transform:translateY(-4rem);opacity:0}}
+#ings{position:absolute;left:4%;right:4%;bottom:4%;display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem}
+#ings button{background:#fff;border-radius:1rem;padding:.7rem 0;font-size:1.25rem;font-weight:700;box-shadow:0 .35rem 0 #e0d4c8;display:flex;flex-direction:column;align-items:center;gap:.3rem}
+#ings button i{display:block;width:70%;height:1.3rem;border-radius:.5rem}
+
+/* ---------- 職人屬性 ---------- */
+#result{background:linear-gradient(#fff3e2,#ffe0d0)}
+#result .wrap{position:absolute;inset:6% 6% 5%;display:flex;flex-direction:column;align-items:center;text-align:center}
+#result h2{font-size:1.6rem;margin:.6rem 0 0;color:var(--soft)}
+#result .title{font-size:3rem;font-weight:900;color:var(--red);margin:.4rem 0}
+#result .kids{display:flex;align-items:flex-end;gap:1rem;height:22%}
+#result .kids img{height:100%;animation:bob 1.6s infinite}
+#result .badges{display:flex;gap:.8rem;margin:.8rem 0;flex-wrap:wrap;justify-content:center}
+#result .badge{background:#fff;border-radius:1rem;padding:.5rem .8rem;font-size:1.1rem;font-weight:700;box-shadow:0 .25rem 0 rgba(0,0,0,.1)}
+#result .badge.off{opacity:.35}
+#result .qr{display:flex;gap:1rem;align-items:center;background:#fff;border-radius:1.2rem;padding:1rem;margin-top:auto;box-shadow:0 .3rem 0 rgba(0,0,0,.1);text-align:left}
+#result .qr svg{width:9rem;height:9rem}
+#result .qr b{font-size:1.4rem;color:var(--red)}
+#result .qr p{margin:.3rem 0;font-size:1.1rem}
+#result .desc{font-size:1.3rem;line-height:1.6;margin:.2rem 0}
+#mute{position:absolute;right:2%;bottom:1%;z-index:30;background:rgba(255,255,255,.7);border-radius:2rem;font-size:1.2rem;padding:.3rem .7rem;opacity:.6}
+</style>
+</head>
+<body>
+<div id="app">
+
+  <!-- 封面 -->
+  <section id="cover" class="screen on">
+    <div id="coverTitle"><span class="sticker">四維高中 × 職人體驗</span></div>
+    <div id="book">
+      <div class="page"></div>
+      <div class="front"><img src="{{LOGO}}" alt="四維高中校徽"><h1>職人體驗</h1><p>花蓮縣四維高級中學</p></div>
+    </div>
+    <div id="coverKids"><img src="{{GIRL}}" style="left:4%" alt=""><img src="{{BOY}}" style="right:4%;animation-delay:.4s" alt=""></div>
+    <div id="tapHint">👆 點一下，翻開手冊！</div>
+  </section>
+
+  <!-- 校園地圖 -->
+  <section id="map" class="screen">
+    <svg class="mtn" viewBox="0 0 100 20" preserveAspectRatio="none"><polygon points="0,20 12,6 25,13 40,3 55,12 70,5 85,12 100,4 100,20" fill="#7fb8a8"/><polygon points="0,20 18,11 35,16 52,9 70,15 88,10 100,14 100,20" fill="#66a88c"/></svg>
+    <div id="mapHead"><img src="{{LOGO}}" alt=""><h2>四維職人體驗</h2><div id="found">🔍 找到學長姐 0/3</div></div>
+    <div id="mapTip"><span class="sticker">點發光的大樓，開始職人挑戰！</span></div>
+    <div id="zones"></div>
+    <div id="hidden"></div>
+    <div id="guide"><img src="{{GIRL}}" style="left:4%" alt=""><img src="{{BOY}}" style="right:6%;animation-delay:.5s" alt=""></div>
+    <div id="bubble">地圖上還藏了 3 位學長姐，找找看！</div>
+    <button id="toResult" class="btn green" style="display:none">看我的職人屬性 ⭐</button>
+  </section>
+
+  <!-- 遊戲 -->
+  <section id="game" class="screen">
+    <div id="gHead"><button id="gQuit">✕ 離開</button><div class="t" id="gTitle"></div><div class="sc" id="gScore">0</div></div>
+    <div id="tbar"><div id="tfill"></div></div>
+    <div id="gArea"></div>
+    <div id="gMsg"></div>
+    <div id="count"></div>
+  </section>
+
+  <!-- 職人屬性 -->
+  <section id="result" class="screen">
+    <div class="wrap">
+      <h2>你的職人屬性是…</h2>
+      <div class="title" id="rTitle"></div>
+      <div class="desc" id="rDesc"></div>
+      <div class="kids"><img src="{{GIRL}}" alt=""><div class="stars" id="rStars"></div><img src="{{BOY}}" style="animation-delay:.4s" alt=""></div>
+      <div class="badges" id="rBadges"></div>
+      <div class="desc" id="rFound"></div>
+      <div class="qr">{{QR_SVG}}<div><b>想更了解四維？</b><p>用手機掃描，看招生資訊</p><p>預約校園參訪・免試早鳥登記</p><p style="color:var(--soft)">臉書：四維大小事</p></div></div>
+      <div style="margin-top:1rem"><button class="btn" id="again">換下一位同學玩 🔄</button></div>
+    </div>
+  </section>
+
+  <div id="modal"></div>
+  <button id="mute">🔊</button>
+</div>
+
+<script>
+"use strict";
+// ================= 學程資料 =================
+// 證照職類依四維高中實習處網頁「115年度各梯次技術士技能檢定」所列職類；學程名稱依學程介紹頁
+const PROGRAMS = [
+  {id:"dp", name:"資料處理", ic:"📊", cat:"biz", intro:"學習文書處理、試算表與資料庫，把雜亂的資料整理成有用的資訊。", cert:"電腦軟體應用、會計事務（資訊）"},
+  {id:"ec", name:"電子商務", ic:"🛒", cat:"biz", intro:"學習網路行銷、網路開店與商品企劃，了解電商怎麼運作。", cert:""},
+  {id:"jp", name:"應用日語", ic:"🗾", cat:"biz", intro:"學習日語聽說讀寫與日本文化，結合觀光與商務應用。", cert:""},
+  {id:"ee", name:"電機技術", ic:"💡", cat:"ind", game:"wire", intro:"學習室內配線、工業配線與電機控制，讓電安全又正確地送到每個地方。", cert:"室內配線（屋內線路裝修）、工業配線、自來水管配管"},
+  {id:"el", name:"電子技術", ic:"📟", cat:"ind", intro:"學習電子電路、焊接與檢修，了解手機、電腦裡的電路怎麼運作。", cert:"工業電子"},
+  {id:"it", name:"資訊技術", ic:"💻", cat:"ind", game:"maze", intro:"學習程式設計、電腦硬體與網路，用程式讓機器照你的指令行動。", cert:"電腦硬體裝修、電腦軟體應用"},
+  {id:"fb", name:"觀光餐飲", ic:"🍔", cat:"food", game:"burger", intro:"學習餐飲製作、餐旅服務與觀光，一步步成為專業的餐飲職人。", cert:"中餐烹調（葷食）"},
+  {id:"gs", name:"普通科", ic:"📚", cat:"gen", intro:"紮實學科教學與升學輔導，一路陪你衝刺繁星推薦與大學升學。", cert:""},
+];
+const CATS = {
+  biz:{label:"商業類學程", color:"#C42628", top:21},
+  ind:{label:"工業類學程", color:"#2E6FC8", top:42},
+  food:{label:"觀光餐飲・普通科", color:"#006838", top:63},
+};
+const GAMES = {
+  wire:{title:"電機職人：室內配線", time:30, stars:[1,3,5], unit:"組",
+    how:"把左邊配電箱的電線，拖曳到右邊燈具上<b>相同名稱</b>的接點。<br>三條都接對，燈泡就會亮！<br>⏱ 30 秒內接越多組越厲害。",
+    badge:"電機職人", attr:"電機職人", attrDesc:"你手腳俐落、注重安全，很適合學習配線與電機控制！"},
+  maze:{title:"資訊職人：程式機器人", time:45, stars:[1,2,3], unit:"關",
+    how:"按方向鍵排出指令，再按 <b>▶ 執行</b>，讓機器人 🤖 走到旗子 🚩。<br>撞到牆會回到起點，修改指令再試一次！<br>⏱ 45 秒內闖過越多關越厲害。",
+    badge:"資訊職人", attr:"資訊職人", attrDesc:"你邏輯清楚、會一步步解決問題，很適合學習程式設計！"},
+  burger:{title:"餐飲職人：漢堡大師", time:30, stars:[1,3,5], unit:"份",
+    how:"看左邊的<b>點單</b>，從下到上依序點選食材，疊出顧客要的漢堡。<br>順序放錯要重做喔！<br>⏱ 30 秒內完成越多份越厲害。",
+    badge:"餐飲職人", attr:"餐飲職人", attrDesc:"你動作快、細心照顧每位顧客，很適合學習餐飲製作與服務！"},
+};
+
+// ================= 共用 =================
+const $ = s => document.querySelector(s);
+const app = $("#app");
+const state = {results:{}, found:new Set(), muted:false, timer:null, gameRun:null};
+
+function fit(){
+  const vw = innerWidth, vh = innerHeight;
+  let w = Math.min(vw, vh * 3 / 4), h = w * 4 / 3;
+  app.style.width = w + "px"; app.style.height = h + "px";
+  document.documentElement.style.fontSize = (w / 40) + "px";
+}
+addEventListener("resize", fit); fit();
+
+function show(id){ document.querySelectorAll(".screen").forEach(s => s.classList.toggle("on", s.id === id)); }
+
+let actx = null;
+function beep(freq=660, dur=0.12, type="sine", vol=0.18){
+  if (state.muted) return;
+  try{
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    const o = actx.createOscillator(), g = actx.createGain();
+    o.type = type; o.frequency.value = freq; o.connect(g); g.connect(actx.destination);
+    const t = actx.currentTime; g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+    o.start(t); o.stop(t + dur);
+  }catch(e){}
+}
+const sfx = {
+  ok(){ beep(880,.1); setTimeout(()=>beep(1320,.15),90); },
+  bad(){ beep(180,.25,"square",.12); },
+  win(){ [523,659,784,1046].forEach((f,i)=>setTimeout(()=>beep(f,.18,"triangle"),i*110)); },
+  tap(){ beep(520,.06,"triangle",.12); },
+};
+$("#mute").onclick = e => { e.stopPropagation(); state.muted = !state.muted; $("#mute").textContent = state.muted ? "🔇" : "🔊"; };
+
+function modal(html){ const m = $("#modal"); m.innerHTML = html; m.classList.add("on"); }
+function closeModal(){ $("#modal").classList.remove("on"); $("#modal").innerHTML = ""; }
+function starStr(n){ return [0,1,2].map(i => i < n ? "★" : '<span class="off">★</span>').join(""); }
+function starsOf(gid, score){ return GAMES[gid].stars.filter(t => score >= t).length; }
+
+// 閒置 90 秒自動回封面（攤位換人用）
+let idleT = 0;
+["pointerdown","keydown"].forEach(ev => addEventListener(ev, () => idleT = 0, true));
+setInterval(() => { if (++idleT >= 90 && !$("#cover").classList.contains("on")) resetAll(); }, 1000);
+
+// ================= 封面 =================
+$("#cover").onclick = () => {
+  if ($("#book").classList.contains("open")) return;
+  sfx.tap(); $("#book").classList.add("open");
+  setTimeout(() => { sfx.win(); buildMap(); show("map"); }, 1150);
+};
+
+// ================= 地圖 =================
+const HIDDEN = [ // 藏起來的學長姐（百分比座標）
+  {img:"g", left:"88%", top:"18.5%", h:"5%", rot:12},
+  {img:"b", left:"1.5%", top:"38%", h:"4.6%", rot:-10},
+  {img:"g", left:"72%", top:"65.5%", h:"4.4%", rot:0, flip:true},
+];
+function buildMap(){
+  const z = $("#zones"); z.innerHTML = "";
+  Object.entries(CATS).forEach(([k, c]) => {
+    const d = document.createElement("div"); d.className = "zone";
+    d.style.top = c.top + "%"; d.style.height = "18.5%";
+    d.innerHTML = `<span class="zl" style="background:${c.color}">${c.label}</span>`;
+    z.appendChild(d);
+  });
+  const pos = {dp:[4,23], ec:[35.5,23], jp:[67,23], ee:[4,44], el:[35.5,44], it:[67,44], fb:[4,65], gs:[35.5,65]};
+  PROGRAMS.forEach((p, i) => {
+    const b = document.createElement("div");
+    const playable = !!p.game;
+    b.className = "bld" + (playable ? " play" : "");
+    b.style.left = pos[p.id][0] + "%"; b.style.top = pos[p.id][1] + "%";
+    b.style.animationDelay = (0.06 * i) + "s";
+    const roof = p.cat === "biz" ? "#C42628" : p.cat === "ind" ? "#2E6FC8" : p.cat === "food" ? "#006838" : "#F0AA1E";
+    const r = state.results[p.game];
+    b.innerHTML = `<div class="roof" style="background:${roof}"></div>
+      <div class="body"><span class="tag" style="${playable ? "" : "background:#9b8f88"}">${playable ? "可體驗" : "學程介紹"}</span>
+      <div class="ic">${p.ic}</div><div class="nm">${p.name}</div>
+      ${r ? `<div class="done">${"★".repeat(r.stars)}${"☆".repeat(3 - r.stars)}</div>` : ""}</div>`;
+    b.onclick = () => { sfx.tap(); playable ? gameIntro(p) : introCard(p); };
+    z.appendChild(b);
+  });
+  const h = $("#hidden"); h.innerHTML = "";
+  HIDDEN.forEach((s, i) => {
+    const im = document.createElement("img");
+    im.src = s.img === "g" ? GIRL : BOY; im.className = "hid" + (state.found.has(i) ? " got" : "");
+    Object.assign(im.style, {left:s.left, top:s.top, height:s.h, transform:`rotate(${s.rot}deg)${s.flip ? " scaleX(-1)" : ""}`});
+    im.onclick = e => {
+      e.stopPropagation(); if (state.found.has(i)) return;
+      state.found.add(i); im.classList.add("got"); sfx.win();
+      const bu = document.createElement("div"); bu.className = "burst"; bu.textContent = "找到了！⭐";
+      bu.style.left = s.left; bu.style.top = s.top; $("#map").appendChild(bu); setTimeout(() => bu.remove(), 1000);
+      updateMapStatus();
+    };
+    h.appendChild(im);
+  });
+  updateMapStatus();
+}
+function updateMapStatus(){
+  $("#found").textContent = `🔍 找到學長姐 ${state.found.size}/3`;
+  const played = Object.keys(state.results).length;
+  $("#toResult").style.display = played ? "block" : "none";
+  const left = 3 - played;
+  $("#bubble").textContent = played === 0 ? "地圖上還藏了 3 位學長姐，找找看！"
+    : left > 0 ? `再挑戰 ${left} 個學程，或按左邊看你的職人屬性！` : "全部挑戰完成！快看你的職人屬性！";
+}
+function introCard(p){
+  modal(`<div class="card"><div class="big">${p.ic}</div><h3>${p.name}</h3><p>${p.intro}</p>
+    ${p.cert ? `<p style="font-size:1.15rem;color:var(--green)">🏅 校內辦理技能檢定職類：${p.cert}</p>` : ""}
+    <p style="font-size:1.05rem;color:var(--soft)">職人小遊戲製作中，敬請期待！</p>
+    <div class="row"><button class="btn" onclick="closeModal()">回校園地圖</button></div></div>`);
+}
+function gameIntro(p){
+  const g = GAMES[p.game];
+  modal(`<div class="card"><div class="big">${p.ic}</div><h3>${g.title}</h3><p>${p.intro}</p>
+    <div class="how">${g.how}</div>
+    <div class="row"><button class="btn ghost" onclick="closeModal()">先不要</button><button class="btn green" id="goBtn">開始挑戰！</button></div></div>`);
+  $("#goBtn").onclick = () => { closeModal(); startGame(p); };
+}
+
+// ================= 遊戲框架 =================
+let G = null;
+function startGame(p){
+  const g = GAMES[p.game];
+  G = {p, g, gid:p.game, score:0, left:g.time, over:false};
+  $("#gTitle").textContent = g.title; $("#gScore").textContent = `0 ${g.unit}`;
+  $("#tfill").style.width = "100%"; $("#gArea").innerHTML = ""; $("#gMsg").innerHTML = "";
+  show("game");
+  ({wire:wireGame, maze:mazeGame, burger:burgerGame})[p.game]();
+  // 倒數 3、2、1
+  const c = $("#count"); c.style.display = "flex"; let n = 3; c.textContent = n; beep(600,.1);
+  const iv = setInterval(() => {
+    n--; if (n > 0){ c.textContent = n; beep(600,.1); }
+    else { clearInterval(iv); c.textContent = "開始！"; beep(1000,.2);
+      setTimeout(() => { c.style.display = "none"; runTimer(); }, 450); }
+  }, 750);
+}
+function runTimer(){
+  const t0 = performance.now(), total = G.g.time * 1000;
+  clearInterval(state.timer);
+  state.timer = setInterval(() => {
+    const el = performance.now() - t0, r = Math.max(0, 1 - el / total);
+    $("#tfill").style.width = (r * 100) + "%";
+    $("#tfill").style.background = r < .25 ? "#C42628" : "#F0AA1E";
+    if (r <= 0) endGame();
+  }, 100);
+}
+function addScore(){ G.score++; $("#gScore").textContent = `${G.score} ${G.g.unit}`; }
+function flashMsg(t){ $("#gMsg").innerHTML = `<span class="sticker">${t}</span>`; setTimeout(() => $("#gMsg").innerHTML = "", 900); }
+function endGame(){
+  if (!G || G.over) return;
+  G.over = true; clearInterval(state.timer); if (G.cleanup) G.cleanup();
+  const st = starsOf(G.gid, G.score), prev = state.results[G.gid];
+  if (!prev || G.score >= prev.score) state.results[G.gid] = {score:G.score, stars:st, t:Date.now()};
+  sfx.win();
+  const p = G.p, g = G.g;
+  modal(`<div class="card"><h3>時間到！</h3><div class="stars">${starStr(st)}</div>
+    <p style="font-size:1.6rem;font-weight:700">完成 ${G.score} ${g.unit}</p>
+    <p>${st > 0 ? `🏅 獲得「${g.badge}」徽章！` : "差一點點！再試一次就能拿到徽章！"}</p>
+    <p style="font-size:1.15rem;background:var(--cream);border-radius:1rem;padding:.6rem">在四維${p.name}學程，${p.intro.replace(/^學習/, "你會學習")}${p.cert ? `<br>🏅 校內辦理技能檢定職類：${p.cert}` : ""}</p>
+    <div class="row"><button class="btn ghost" id="retry">再玩一次</button><button class="btn green" id="back">回校園地圖</button></div></div>`);
+  $("#retry").onclick = () => { closeModal(); startGame(p); };
+  $("#back").onclick = () => { closeModal(); buildMap(); show("map"); };
+}
+$("#gQuit").onclick = () => {
+  if (!G) return; G.over = true; clearInterval(state.timer); if (G.cleanup) G.cleanup();
+  $("#count").style.display = "none"; buildMap(); show("map");
+};
+function shuffle(a){ for (let i = a.length - 1; i > 0; i--){ const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+// ================= 電機：室內配線 =================
+const WIRES = [
+  {k:"L", name:"火線", color:"#222"},
+  {k:"N", name:"中性線", color:"#f4f4f4", stroke:"#999"},
+  {k:"E", name:"接地線", color:"#1f9a4c"},
+];
+function wireGame(){
+  const A = $("#gArea");
+  A.innerHTML = `<div class="wireTip">拖曳電線，接到<b>相同名稱</b>的接點 ⚡</div>
+    <svg id="wireSvg" viewBox="0 0 400 420"></svg>
+    <div class="legend">台灣常見電線顏色：火線多為黑色・中性線白色・接地線綠色</div>`;
+  const svg = $("#wireSvg"), NS = "http://www.w3.org/2000/svg";
+  let done = 0, drag = null, rightOrder;
+  const LY = [110, 210, 310];
+  function el(tag, attrs, parent = svg){ const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent.appendChild(e); return e; }
+  function round(){
+    svg.innerHTML = ""; done = 0; rightOrder = shuffle(WIRES.slice());
+    el("rect", {x:10, y:40, width:110, height:340, rx:14, fill:"#d9d2cb"});
+    el("text", {x:65, y:30, "text-anchor":"middle", "font-size":18, "font-weight":700, fill:"#555"}).textContent = "配電箱";
+    el("rect", {x:280, y:40, width:110, height:340, rx:14, fill:"#fff3d6"});
+    el("text", {x:335, y:30, "text-anchor":"middle", "font-size":18, "font-weight":700, fill:"#555"}).textContent = "燈具";
+    // 燈泡
+    el("circle", {id:"bulb", cx:335, cy:395, r:0, fill:"none"});
+    const bulb = el("text", {id:"bulbIc", x:200, y:410, "text-anchor":"middle", "font-size":40}); bulb.textContent = "💡";
+    bulb.style.opacity = .3;
+    WIRES.forEach((w, i) => {
+      el("rect", {x:20, y:LY[i] - 22, width:90, height:44, rx:10, fill:"#fff"});
+      el("text", {x:52, y:LY[i] + 6, "text-anchor":"middle", "font-size":17, "font-weight":700, fill:"#333"}).textContent = w.name;
+      const dot = el("circle", {cx:108, cy:LY[i], r:15, fill:w.color, stroke:w.stroke || "#fff", "stroke-width":3, "data-k":w.k, class:"src"});
+      dot.style.cursor = "pointer";
+    });
+    rightOrder.forEach((w, i) => {
+      el("rect", {x:290, y:LY[i] - 22, width:90, height:44, rx:10, fill:"#fff"});
+      el("text", {x:348, y:LY[i] + 6, "text-anchor":"middle", "font-size":17, "font-weight":700, fill:"#333"}).textContent = w.name;
+      el("circle", {cx:292, cy:LY[i], r:15, fill:"#ffd977", stroke:"#c9971c", "stroke-width":3, "data-k":w.k, class:"dst"});
+    });
+  }
+  function pt(e){ const r = svg.getBoundingClientRect(); const vb = svg.viewBox.baseVal;
+    const s = Math.min(r.width / vb.width, r.height / vb.height); const ox = (r.width - vb.width * s) / 2, oy = (r.height - vb.height * s) / 2;
+    return {x:(e.clientX - r.left - ox) / s, y:(e.clientY - r.top - oy) / s}; }
+  function down(e){
+    if (G.over) return;
+    const t = e.target; if (!t.classList || !t.classList.contains("src") || t.dataset.used) return;
+    const w = WIRES.find(x => x.k === t.dataset.k);
+    drag = {k:w.k, x0:+t.getAttribute("cx"), y0:+t.getAttribute("cy"), src:t,
+      line:el("path", {d:"", stroke:w.stroke ? "#bbb" : w.color, "stroke-width":12, fill:"none", "stroke-linecap":"round"})};
+    if (w.stroke) drag.inner = el("path", {d:"", stroke:w.color, "stroke-width":8, fill:"none", "stroke-linecap":"round"});
+    svg.setPointerCapture && svg.setPointerCapture(e.pointerId); sfx.tap();
+  }
+  function path(x0, y0, x1, y1){ const mx = (x0 + x1) / 2; return `M${x0},${y0} C${mx},${y0} ${mx},${y1} ${x1},${y1}`; }
+  function move(e){ if (!drag) return; const p = pt(e); const d = path(drag.x0, drag.y0, p.x, p.y); drag.line.setAttribute("d", d); if (drag.inner) drag.inner.setAttribute("d", d); }
+  function up(e){
+    if (!drag) return; const p = pt(e);
+    let hit = null;
+    svg.querySelectorAll(".dst").forEach(d => { const dx = p.x - d.getAttribute("cx"), dy = p.y - d.getAttribute("cy"); if (dx * dx + dy * dy < 34 * 34 && !d.dataset.used) hit = d; });
+    if (hit && hit.dataset.k === drag.k){
+      const d = path(drag.x0, drag.y0, +hit.getAttribute("cx"), +hit.getAttribute("cy"));
+      drag.line.setAttribute("d", d); if (drag.inner) drag.inner.setAttribute("d", d);
+      hit.dataset.used = drag.src.dataset.used = 1; sfx.ok(); done++;
+      if (done === 3){
+        const b = svg.querySelector("#bulbIc"); b.style.opacity = 1; b.style.filter = "drop-shadow(0 0 12px gold)";
+        addScore(); sfx.win(); flashMsg("燈亮了！✨"); setTimeout(() => { if (!G.over) round(); }, 700);
+      }
+    } else {
+      drag.line.remove(); if (drag.inner) drag.inner.remove();
+      if (hit){ sfx.bad(); svg.classList.remove("shake"); void svg.offsetWidth; svg.classList.add("shake"); flashMsg("接錯了！再看一次名稱"); }
+    }
+    drag = null;
+  }
+  svg.addEventListener("pointerdown", down); svg.addEventListener("pointermove", move);
+  svg.addEventListener("pointerup", up); svg.addEventListener("pointercancel", () => { if (drag){ drag.line.remove(); if (drag.inner) drag.inner.remove(); drag = null; } });
+  round();
+}
+
+// ================= 資訊：程式機器人 =================
+const LEVELS = [ // S 起點 G 終點 # 牆
+  ["S..#.", ".#...", ".#.#.", "...#G", "##..."],
+  ["S.#..", ".##.#", "...#.", "#.#..", "G...#"],
+  ["S#...", ".#.#.", "...#.", "##.#.", "G...."],
+];
+function mazeGame(){
+  const A = $("#gArea");
+  A.innerHTML = `<div id="maze"></div><div id="robot">🤖</div>
+    <div id="prog"></div>
+    <div id="pad"><button data-d="L">⬅️</button><button data-d="U">⬆️</button><button data-d="D">⬇️</button><button data-d="R">➡️</button>
+    <button class="clr" id="clr">清除</button><button class="run" id="run">▶ 執行</button></div>`;
+  let lv = 0, prog = [], start, goal, walls, pos, running = false;
+  const ARW = {L:"⬅", R:"➡", U:"⬆", D:"⬇"}, DV = {L:[-1,0], R:[1,0], U:[0,-1], D:[0,1]};
+  function load(){
+    const m = LEVELS[lv % LEVELS.length], mz = $("#maze"); mz.innerHTML = ""; walls = new Set();
+    m.forEach((row, y) => [...row].forEach((ch, x) => {
+      const c = document.createElement("div");
+      if (ch === "#"){ c.className = "w"; walls.add(x + "," + y); }
+      if (ch === "S") start = [x, y];
+      if (ch === "G"){ goal = [x, y]; c.textContent = "🚩"; }
+      mz.appendChild(c);
+    }));
+    pos = start.slice(); prog = []; drawProg(); requestAnimationFrame(placeRobot);
+  }
+  function placeRobot(){
+    const mz = $("#maze"), cell = mz.children[pos[1] * 5 + pos[0]]; if (!cell) return;
+    const ar = $("#gArea").getBoundingClientRect(), cr = cell.getBoundingClientRect(), rb = $("#robot");
+    rb.style.left = (cr.left - ar.left + cr.width / 2 - rb.offsetWidth / 2) + "px";
+    rb.style.top = (cr.top - ar.top + cr.height / 2 - rb.offsetHeight / 2) + "px";
+  }
+  function drawProg(cur = -1){
+    const p = $("#prog");
+    p.innerHTML = prog.length ? prog.map((d, i) => `<span class="c${i === cur ? " cur" : ""}">${ARW[d]}</span>`).join("") : `<div id="progHint">第 ${lv + 1} 關：按方向鍵排指令，再按 ▶ 執行</div>`;
+  }
+  A.querySelectorAll("#pad [data-d]").forEach(b => b.onclick = () => {
+    if (running || G.over || prog.length >= 14) return; prog.push(b.dataset.d); sfx.tap(); drawProg();
+  });
+  $("#clr").onclick = () => { if (running) return; prog = []; drawProg(); sfx.tap(); };
+  $("#run").onclick = async () => {
+    if (running || G.over || !prog.length) return; running = true; pos = start.slice(); placeRobot();
+    await sleep(250);
+    for (let i = 0; i < prog.length; i++){
+      if (G.over){ running = false; return; }
+      drawProg(i);
+      const [dx, dy] = DV[prog[i]], nx = pos[0] + dx, ny = pos[1] + dy;
+      if (nx < 0 || ny < 0 || nx > 4 || ny > 4 || walls.has(nx + "," + ny)){
+        sfx.bad(); const rb = $("#robot"); rb.classList.remove("shake"); void rb.offsetWidth; rb.classList.add("shake");
+        flashMsg("撞牆了！改一下指令"); await sleep(600); pos = start.slice(); placeRobot(); drawProg(); running = false; return;
+      }
+      pos = [nx, ny]; placeRobot(); beep(500 + i * 40, .06, "triangle", .1); await sleep(320);
+      if (pos[0] === goal[0] && pos[1] === goal[1]){
+        addScore(); sfx.win(); flashMsg("抵達終點！🎉"); await sleep(800); lv++; running = false;
+        if (!G.over){ if (lv >= LEVELS.length) endGame(); else load(); }
+        return;
+      }
+    }
+    flashMsg("還沒到旗子，加幾步吧！"); sfx.bad(); await sleep(500); pos = start.slice(); placeRobot(); drawProg(); running = false;
+  };
+  const onR = () => placeRobot(); addEventListener("resize", onR);
+  G.cleanup = () => removeEventListener("resize", onR);
+  load();
+}
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+// ================= 餐飲：漢堡大師 =================
+const ING = {
+  bb:{name:"下層麵包", c:"#e3a857", h:2.2, r:"0 0 1.2rem 1.2rem"},
+  pt:{name:"漢堡肉", c:"#7a4425", h:1.8},
+  lt:{name:"生菜", c:"#5fbf4a", h:1.0},
+  ch:{name:"起司", c:"#ffcc33", h:.8},
+  tm:{name:"番茄", c:"#e8463a", h:1.0},
+  tb:{name:"上層麵包", c:"#e9a24a", h:2.8, r:"3rem 3rem .5rem .5rem"},
+};
+function burgerGame(){
+  const A = $("#gArea");
+  A.innerHTML = `<div id="ticket"><h4>🧾 顧客點單</h4><ol id="olist"></ol></div><div id="plate"></div>
+    <div id="ings">${["bb","pt","lt","ch","tm","tb"].map(k => `<button data-k="${k}"><i style="background:${ING[k].c}"></i>${ING[k].name}</button>`).join("")}</div>`;
+  let order, step;
+  function newOrder(){
+    const mid = shuffle(["pt","lt","ch","tm"]).slice(0, 2 + (Math.random() * 3 | 0));
+    if (!mid.includes("pt")) mid[0] = "pt";
+    order = ["bb", ...mid, "tb"]; step = 0;
+    $("#olist").innerHTML = order.map((k, i) => `<li>${ING[k].name}</li>`).join("");
+    $("#plate").innerHTML = "";
+  }
+  A.querySelectorAll("#ings button").forEach(b => b.onclick = () => {
+    if (G.over) return; const k = b.dataset.k;
+    if (k === order[step]){
+      const ly = document.createElement("div"); ly.className = "layer";
+      ly.style.background = ING[k].c; ly.style.height = ING[k].h + "rem"; if (ING[k].r) ly.style.borderRadius = ING[k].r;
+      if (k === "lt") ly.style.width = "88%";
+      $("#plate").appendChild(ly); $("#olist").children[step].classList.add("ok"); step++; sfx.tap();
+      if (step === order.length){ addScore(); sfx.ok(); flashMsg("出餐！👍"); setTimeout(() => { if (!G.over) newOrder(); }, 550); }
+    } else {
+      sfx.bad(); const pl = $("#plate"); pl.classList.remove("shake"); void pl.offsetWidth; pl.classList.add("shake");
+      flashMsg("順序錯了，重做！"); step = 0; setTimeout(() => { pl.innerHTML = ""; [...$("#olist").children].forEach(li => li.classList.remove("ok")); }, 300);
+    }
+  });
+  newOrder();
+}
+
+// ================= 職人屬性 =================
+$("#toResult").onclick = () => { sfx.tap(); showResult(); };
+function showResult(){
+  const ents = Object.entries(state.results);
+  ents.sort((a, b) => b[1].stars - a[1].stars || b[1].score / GAMES[b[0]].stars[2] - a[1].score / GAMES[a[0]].stars[2]);
+  const [gid] = ents[0], g = GAMES[gid];
+  $("#rTitle").textContent = `⭐ ${g.attr} ⭐`;
+  $("#rDesc").textContent = g.attrDesc;
+  const tot = ents.reduce((s, [, r]) => s + r.stars, 0);
+  $("#rStars").innerHTML = `${tot}<span style="font-size:1.4rem;color:var(--soft)"> / 9 ★</span>`;
+  $("#rBadges").innerHTML = Object.entries(GAMES).map(([k, gg]) =>
+    `<span class="badge ${state.results[k] && state.results[k].stars ? "" : "off"}">🏅 ${gg.badge}</span>`).join("");
+  $("#rFound").textContent = state.found.size ? `🔍 你找到了 ${state.found.size} 位藏起來的學長姐！` : "🔍 地圖上藏了 3 位學長姐，下次找找看！";
+  show("result"); sfx.win();
+}
+$("#again").onclick = () => resetAll();
+function resetAll(){
+  if (G){ G.over = true; if (G.cleanup) G.cleanup(); }
+  clearInterval(state.timer); closeModal(); $("#count").style.display = "none";
+  state.results = {}; state.found = new Set(); G = null;
+  $("#book").classList.remove("open"); show("cover"); idleT = 0;
+}
+document.addEventListener("contextmenu", e => e.preventDefault());
+const GIRL = "{{GIRL}}", BOY = "{{BOY}}";
+</script>
+</body>
+</html>

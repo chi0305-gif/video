@@ -4,3 +4,4 @@ pomodoro/_tts/
 __pycache__/
 siwei/_tts/
 siwei/*.wav
+siwei/job/_dev.html
