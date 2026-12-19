@@ -107,9 +107,10 @@ button{font-family:inherit;border:0;cursor:pointer;color:inherit}
   background:rgba(255,248,236,.85);text-shadow:0 .5rem 0 #fff}
 
 /* 電機 */
-.wireTip{position:absolute;top:2%;width:100%;text-align:center;font-size:1.25rem;line-height:1.6}
-#wireSvg{position:absolute;left:0;top:9%;width:100%;height:74%}
-.legend{position:absolute;bottom:3%;width:100%;text-align:center;font-size:1.1rem;color:var(--soft)}
+.wireTip{position:absolute;top:2%;width:100%;text-align:center;font-size:1.35rem;line-height:1.6}
+#wireSvg{position:absolute;left:0;top:8%;width:100%;height:74%}
+#testBtn{position:absolute;left:50%;bottom:11%;transform:translateX(-50%);display:none;font-size:1.7rem;z-index:3}
+.legend{position:absolute;bottom:3%;left:4%;right:4%;text-align:center;font-size:1.15rem;color:var(--soft)}
 
 /* 資訊 */
 #maze{position:absolute;left:18%;top:3%;width:64%;aspect-ratio:1;display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(5,1fr);gap:.35rem;background:#e9ddd0;padding:.35rem;border-radius:1rem}
@@ -126,17 +127,36 @@ button{font-family:inherit;border:0;cursor:pointer;color:inherit}
 #pad button.clr{background:#9b8f88;box-shadow:0 .35rem 0 #6c625c;font-size:1.6rem}
 
 /* 餐飲 */
-#ticket{position:absolute;left:5%;top:3%;width:38%;background:#fff;border-radius:1rem;padding:.8rem;box-shadow:0 .4rem 0 rgba(0,0,0,.12);border-top:.6rem solid var(--green)}
-#ticket h4{margin:0 0 .4rem;font-size:1.3rem;color:var(--green)}
-#ticket ol{margin:0;padding-left:1.6rem;font-size:1.25rem;line-height:1.75}
-#ticket li.ok{color:#bbb;text-decoration:line-through}
-#plate{position:absolute;right:5%;top:3%;width:50%;height:52%;display:flex;flex-direction:column-reverse;align-items:center;justify-content:flex-start;padding-bottom:1.2rem}
-#plate:after{content:"";position:absolute;bottom:0;left:5%;right:5%;height:1.4rem;background:#e8e0d8;border-radius:50%}
-.layer{width:80%;border-radius:.6rem;margin-top:-.15rem;z-index:1;animation:drop .25s both}
-@keyframes drop{from{transform:translateY(-4rem);opacity:0}}
-#ings{position:absolute;left:4%;right:4%;bottom:4%;display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem}
-#ings button{background:#fff;border-radius:1rem;padding:.7rem 0;font-size:1.25rem;font-weight:700;box-shadow:0 .35rem 0 #e0d4c8;display:flex;flex-direction:column;align-items:center;gap:.3rem}
-#ings button i{display:block;width:70%;height:1.3rem;border-radius:.5rem}
+#dish{position:absolute;left:5%;right:5%;top:2.5%;background:#fff;border-radius:1rem;padding:.6rem 1rem;box-shadow:0 .4rem 0 rgba(0,0,0,.1);border-left:.6rem solid var(--green);display:flex;align-items:center;gap:.8rem}
+#dish .em{font-size:3rem}
+#dish .nm{font-size:1.7rem;font-weight:700}
+#steps{display:flex;gap:.35rem;margin-left:auto}
+#steps span{font-size:1.05rem;padding:.25rem .6rem;border-radius:1rem;background:#eee;color:#999;font-weight:700}
+#steps span.on{background:var(--gold);color:#fff}
+#steps span.ok{background:var(--green);color:#fff}
+#stage{position:absolute;left:5%;right:5%;top:17%;height:57%;background:#fff;border-radius:1.2rem;box-shadow:0 .4rem 0 rgba(0,0,0,.08);overflow:hidden}
+#stageTip{position:absolute;top:4%;left:4%;right:4%;text-align:center;font-size:1.35rem;font-weight:700;z-index:2}
+#act{position:absolute;left:4%;right:4%;bottom:4%;display:flex;gap:.7rem;justify-content:center;flex-wrap:wrap}
+#act .big{font-size:2.1rem;padding:1.1rem 3rem}
+.seas{background:#fff;border-radius:1rem;padding:.8rem 0;width:30%;font-size:1.4rem;font-weight:700;box-shadow:0 .35rem 0 #e0d4c8}
+.seas.ok{background:var(--green);color:#fff;box-shadow:0 .35rem 0 #00401f}
+#board{position:absolute;left:6%;right:6%;top:30%;height:50%;background:#e9c79a;border-radius:1rem;box-shadow:inset 0 -.4rem 0 #c9a271}
+#veg{position:absolute;left:12%;right:12%;top:32%;height:36%;border-radius:2rem;display:flex;align-items:center;justify-content:flex-start;padding-left:3%;font-size:2.4rem}
+.cutl{position:absolute;top:18%;height:64%;border-left:.25rem dashed rgba(255,255,255,.7)}
+.cutl.on{border-left-color:#C42628;border-left-width:.35rem}
+.cutl.good{border-left:.35rem solid #1f9a4c}
+.cutl.bad{border-left:.35rem solid #888}
+#knife{position:absolute;top:-8%;font-size:3.4rem;transform:translateX(-30%) rotate(-90deg);pointer-events:none}
+#gauge{position:absolute;left:10%;top:18%;width:12%;height:72%;background:#eee;border-radius:1rem;overflow:hidden}
+#zone{position:absolute;left:0;right:0;bottom:55%;height:25%;background:rgba(31,154,76,.28);border-top:.2rem dashed #1f9a4c;border-bottom:.2rem dashed #1f9a4c;z-index:1}
+#heat{position:absolute;left:0;right:0;bottom:0;height:20%;background:var(--gold)}
+#wok{position:absolute;left:38%;top:30%;font-size:7rem}
+#flame{position:absolute;left:48%;top:66%;font-size:3rem;transform-origin:center bottom}
+#prgWrap{position:absolute;left:34%;right:8%;bottom:9%;height:1.4rem;background:#eee;border-radius:1rem;overflow:hidden}
+#prg{height:100%;width:0;background:var(--green)}
+#prgTxt{position:absolute;left:34%;right:8%;bottom:13%;text-align:center;font-size:1.1rem;color:var(--soft)}
+#recipe{position:absolute;left:6%;top:20%;width:52%;background:var(--cream);border-radius:1rem;padding:1rem;font-size:1.35rem;line-height:1.6}
+#pot{position:absolute;right:8%;top:30%;font-size:6.5rem}
 
 /* ---------- 職人屬性 ---------- */
 #result{background:linear-gradient(#fff3e2,#ffe0d0)}
@@ -220,7 +240,7 @@ const PROGRAMS = [
   {id:"ee", name:"電機技術", ic:"💡", cat:"ind", game:"wire", intro:"學習室內配線、工業配線與電機控制，讓電安全又正確地送到每個地方。", cert:"室內配線（屋內線路裝修）、工業配線、自來水管配管"},
   {id:"el", name:"電子技術", ic:"📟", cat:"ind", intro:"學習電子電路、焊接與檢修，了解手機、電腦裡的電路怎麼運作。", cert:"工業電子"},
   {id:"it", name:"資訊技術", ic:"💻", cat:"ind", game:"maze", intro:"學習程式設計、電腦硬體與網路，用程式讓機器照你的指令行動。", cert:"電腦硬體裝修、電腦軟體應用"},
-  {id:"fb", name:"觀光餐飲", ic:"🍔", cat:"food", game:"burger", intro:"學習餐飲製作、餐旅服務與觀光，一步步成為專業的餐飲職人。", cert:"中餐烹調（葷食）"},
+  {id:"fb", name:"觀光餐飲", ic:"🍳", cat:"food", game:"cook", intro:"學習餐飲製作、餐旅服務與觀光，一步步成為專業的餐飲職人。", cert:"中餐烹調（葷食）"},
   {id:"gs", name:"普通科", ic:"📚", cat:"gen", intro:"紮實學科教學與升學輔導，一路陪你衝刺繁星推薦與大學升學。", cert:""},
 ];
 const CATS = {
@@ -229,14 +249,14 @@ const CATS = {
   food:{label:"觀光餐飲・普通科", color:"#006838", top:63},
 };
 const GAMES = {
-  wire:{title:"電機職人：室內配線", time:30, stars:[1,3,5], unit:"組",
-    how:"把左邊配電箱的電線，拖曳到右邊燈具上<b>相同名稱</b>的接點。<br>三條都接對，燈泡就會亮！<br>⏱ 30 秒內接越多組越厲害。",
+  wire:{title:"電機職人：室內配線", time:45, stars:[1,2,4], unit:"組",
+    how:"兩種關卡輪流出現：<br>① <b>認識線色</b>：依電線顏色接到 L／N／⏚ 端子。<br>　先記住：<b>火線黑・中性線白・接地線綠</b>！<br>② <b>開關迴路</b>：把電源、開關、燈座接成迴路，再按開關測試。<br>⚠️ 接錯會告訴你哪裡危險。⏱ 45 秒內完成越多組越厲害。",
     badge:"電機職人", attr:"電機職人", attrDesc:"你手腳俐落、注重安全，很適合學習配線與電機控制！"},
   maze:{title:"資訊職人：程式機器人", time:45, stars:[1,2,3], unit:"關",
     how:"按方向鍵排出指令，再按 <b>▶ 執行</b>，讓機器人 🤖 走到旗子 🚩。<br>撞到牆會回到起點，修改指令再試一次！<br>⏱ 45 秒內闖過越多關越厲害。",
     badge:"資訊職人", attr:"資訊職人", attrDesc:"你邏輯清楚、會一步步解決問題，很適合學習程式設計！"},
-  burger:{title:"餐飲職人：漢堡大師", time:30, stars:[1,3,5], unit:"份",
-    how:"看左邊的<b>點單</b>，從下到上依序點選食材，疊出顧客要的漢堡。<br>順序放錯要重做喔！<br>⏱ 30 秒內完成越多份越厲害。",
+  cook:{title:"餐飲職人：中餐小廚神", time:60, stars:[1,2,3], unit:"道",
+    how:"每道菜三個步驟：<br>① <b>刀工</b>：刀子對準紅色虛線時按「切！」<br>② <b>火候</b>：按住加火，讓火力停在綠色區，太大會燒焦<br>③ <b>調味</b>：照食譜選調味料，<b>記得看顧客備註</b>！<br>⏱ 60 秒內出越多道菜越厲害。",
     badge:"餐飲職人", attr:"餐飲職人", attrDesc:"你動作快、細心照顧每位顧客，很適合學習餐飲製作與服務！"},
 };
 
@@ -367,7 +387,7 @@ function startGame(p){
   $("#gTitle").textContent = g.title; $("#gScore").textContent = `0 ${g.unit}`;
   $("#tfill").style.width = "100%"; $("#gArea").innerHTML = ""; $("#gMsg").innerHTML = "";
   show("game");
-  ({wire:wireGame, maze:mazeGame, burger:burgerGame})[p.game]();
+  ({wire:wireGame, maze:mazeGame, cook:cookGame})[p.game]();
   // 倒數 3、2、1
   const c = $("#count"); c.style.display = "flex"; let n = 3; c.textContent = n; beep(600,.1);
   const iv = setInterval(() => {
@@ -409,78 +429,134 @@ $("#gQuit").onclick = () => {
 };
 function shuffle(a){ for (let i = a.length - 1; i > 0; i--){ const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; }
 
-// ================= 電機：室內配線 =================
+// ================= 電機：室內配線（線色辨識＋開關迴路） =================
 const WIRES = [
-  {k:"L", name:"火線", color:"#222"},
-  {k:"N", name:"中性線", color:"#f4f4f4", stroke:"#999"},
-  {k:"E", name:"接地線", color:"#1f9a4c"},
+  {k:"L", name:"火線", sym:"L", color:"#222", cname:"黑色"},
+  {k:"N", name:"中性線", sym:"N", color:"#f4f4f4", stroke:"#999", cname:"白色"},
+  {k:"E", name:"接地線", sym:"⏚", color:"#1f9a4c", cname:"綠色"},
 ];
 function wireGame(){
   const A = $("#gArea");
-  A.innerHTML = `<div class="wireTip">拖曳電線，接到<b>相同名稱</b>的接點 ⚡</div>
-    <svg id="wireSvg" viewBox="0 0 400 420"></svg>
-    <div class="legend">台灣常見電線顏色：火線多為黑色・中性線白色・接地線綠色</div>`;
+  A.innerHTML = `<div class="wireTip" id="wTip"></div><svg id="wireSvg" viewBox="0 0 400 420"></svg>
+    <button id="testBtn" class="btn green">🔘 按開關測試</button><div class="legend" id="wLeg"></div>`;
   const svg = $("#wireSvg"), NS = "http://www.w3.org/2000/svg";
-  let done = 0, drag = null, rightOrder;
-  const LY = [110, 210, 310];
+  let terms = [], edges = [], drag = null, round = null, n = 0;
   function el(tag, attrs, parent = svg){ const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent.appendChild(e); return e; }
-  function round(){
-    svg.innerHTML = ""; done = 0; rightOrder = shuffle(WIRES.slice());
-    el("rect", {x:10, y:40, width:110, height:340, rx:14, fill:"#d9d2cb"});
-    el("text", {x:65, y:30, "text-anchor":"middle", "font-size":18, "font-weight":700, fill:"#555"}).textContent = "配電箱";
-    el("rect", {x:280, y:40, width:110, height:340, rx:14, fill:"#fff3d6"});
-    el("text", {x:335, y:30, "text-anchor":"middle", "font-size":18, "font-weight":700, fill:"#555"}).textContent = "燈具";
-    // 燈泡
-    el("circle", {id:"bulb", cx:335, cy:395, r:0, fill:"none"});
-    const bulb = el("text", {id:"bulbIc", x:200, y:410, "text-anchor":"middle", "font-size":40}); bulb.textContent = "💡";
-    bulb.style.opacity = .3;
-    WIRES.forEach((w, i) => {
-      el("rect", {x:20, y:LY[i] - 22, width:90, height:44, rx:10, fill:"#fff"});
-      el("text", {x:52, y:LY[i] + 6, "text-anchor":"middle", "font-size":17, "font-weight":700, fill:"#333"}).textContent = w.name;
-      const dot = el("circle", {cx:108, cy:LY[i], r:15, fill:w.color, stroke:w.stroke || "#fff", "stroke-width":3, "data-k":w.k, class:"src"});
-      dot.style.cursor = "pointer";
+  function txt(x, y, s, size = 17, fill = "#333", w = 700){ el("text", {x, y, "text-anchor":"middle", "font-size":size, "font-weight":w, fill}).textContent = s; }
+  function term(t){ terms.push(t); t.node = el("circle", {cx:t.x, cy:t.y, r:15, fill:t.fill, stroke:t.stroke || "#fff", "stroke-width":3, class:"term", "data-id":t.id}); }
+  function bulb(x, y){ const b = el("text", {x, y, "text-anchor":"middle", "font-size":44, id:"bulbIc"}); b.textContent = "💡"; b.style.opacity = .25; }
+  function lightUp(){ const b = svg.querySelector("#bulbIc"); b.style.opacity = 1; b.style.filter = "drop-shadow(0 0 14px gold)"; }
+
+  // ---- A 關：依顏色接到 L / N / ⏚ ----
+  function roundA(){
+    $("#wTip").innerHTML = "<b>認識線色</b>：把電線接到正確的端子 ⚡";
+    $("#wLeg").textContent = "L＝火線　N＝中性線　⏚＝接地線（顏色要自己記喔！）";
+    const left = shuffle(WIRES.slice()), right = shuffle(WIRES.slice()), LY = [110, 210, 310];
+    el("rect", {x:10, y:50, width:120, height:320, rx:14, fill:"#d9d2cb"}); txt(70, 40, "電線");
+    el("rect", {x:275, y:50, width:115, height:320, rx:14, fill:"#fff3d6"}); txt(332, 40, "端子台");
+    left.forEach((w, i) => {
+      el("rect", {x:18, y:LY[i] - 9, width:92, height:18, rx:9, fill:w.color, stroke:w.stroke || "none", "stroke-width":2});
+      term({id:"w" + w.k, kind:"w", k:w.k, x:112, y:LY[i], fill:w.color, stroke:w.stroke || "#fff", src:true});
     });
-    rightOrder.forEach((w, i) => {
-      el("rect", {x:290, y:LY[i] - 22, width:90, height:44, rx:10, fill:"#fff"});
-      el("text", {x:348, y:LY[i] + 6, "text-anchor":"middle", "font-size":17, "font-weight":700, fill:"#333"}).textContent = w.name;
-      el("circle", {cx:292, cy:LY[i], r:15, fill:"#ffd977", stroke:"#c9971c", "stroke-width":3, "data-k":w.k, class:"dst"});
+    right.forEach((w, i) => {
+      el("rect", {x:300, y:LY[i] - 26, width:80, height:52, rx:12, fill:"#fff"}); txt(352, LY[i] + 11, w.sym, 30, "#2E6FC8", 900);
+      term({id:"d" + w.k, kind:"d", k:w.k, x:298, y:LY[i], fill:"#ffd977", stroke:"#c9971c"});
     });
+    bulb(200, 405);
+    return {
+      need:3,
+      check(a, b){
+        if (a.kind !== "w" || b.kind !== "d") return {msg:"從左邊的電線拉到右邊的端子"};
+        if (a.k === b.k) return {ok:true, color:WIRES.find(w => w.k === a.k)};
+        const w = WIRES.find(x => x.k === a.k);
+        return {msg:`${w.cname}是${w.name}，要接 ${w.sym}`};
+      },
+      done(){ lightUp(); win(); },
+    };
   }
-  function pt(e){ const r = svg.getBoundingClientRect(); const vb = svg.viewBox.baseVal;
-    const s = Math.min(r.width / vb.width, r.height / vb.height); const ox = (r.width - vb.width * s) / 2, oy = (r.height - vb.height * s) / 2;
+
+  // ---- B 關：電源 → 開關 → 燈座 → 電源 ----
+  function roundB(){
+    $("#wTip").innerHTML = "<b>開關迴路</b>：接好線，讓開關可以控制燈 💡";
+    $("#wLeg").textContent = "提示：電要從 L 出發，經過開關、燈座，再回到 N";
+    el("rect", {x:15, y:140, width:110, height:200, rx:14, fill:"#d9d2cb"}); txt(70, 130, "電源");
+    txt(55, 206, "L", 26, "#222", 900); txt(55, 296, "N", 26, "#666", 900);
+    term({id:"L", kind:"L", x:110, y:198, fill:"#222"});
+    term({id:"N", kind:"N", x:110, y:288, fill:"#f4f4f4", stroke:"#999"});
+    el("rect", {x:235, y:55, width:150, height:95, rx:14, fill:"#e7f0fb"}); txt(310, 45, "開關");
+    el("rect", {x:288, y:82, width:44, height:44, rx:8, fill:"#fff", stroke:"#9ab", "stroke-width":2}); txt(310, 112, "⏻", 22, "#2E6FC8");
+    term({id:"S1", kind:"S", x:250, y:103, fill:"#ffd977", stroke:"#c9971c"});
+    term({id:"S2", kind:"S", x:370, y:103, fill:"#ffd977", stroke:"#c9971c"});
+    el("rect", {x:235, y:290, width:150, height:95, rx:14, fill:"#fff3d6"}); txt(310, 403, "燈座");
+    term({id:"T1", kind:"T", x:250, y:337, fill:"#ffd977", stroke:"#c9971c"});
+    term({id:"T2", kind:"T", x:370, y:337, fill:"#ffd977", stroke:"#c9971c"});
+    const b = el("text", {x:310, y:352, "text-anchor":"middle", "font-size":40, id:"bulbIc"}); b.textContent = "💡"; b.style.opacity = .25;
+    const MSG = {
+      "L-N":"短路！火線和中性線直接接在一起非常危險 ⚡",
+      "L-T":"火線直接接燈，開關就關不掉燈了！要先經過開關",
+      "N-S":"開關要接在火線（L）上，關掉時燈才不會帶電",
+      "S-S":"開關兩端接在一起，等於沒有開關",
+      "T-T":"燈座兩端接在一起會短路！",
+    };
+    return {
+      need:3, anySrc:true,
+      check(a, b){
+        const key = [a.kind, b.kind].sort().join("-");
+        if (key === "L-S") return {ok:true, color:WIRES[0]};
+        if (key === "N-T") return {ok:true, color:WIRES[1]};
+        if (key === "S-T"){
+          if (edges.some(e => e.key === "S-T")) return {msg:"開關到燈座只要接一條就好"};
+          return {ok:true, color:{color:"#d33"}};
+        }
+        return {msg:MSG[key] || "這樣接不對喔"};
+      },
+      done(){
+        const tb = $("#testBtn"); tb.style.display = "block";
+        tb.onclick = () => { tb.style.display = "none"; sfx.tap(); lightUp(); win(); };
+      },
+    };
+  }
+
+  function next(){
+    svg.innerHTML = ""; terms = []; edges = []; $("#testBtn").style.display = "none";
+    round = (n++ % 2 === 0) ? roundA() : roundB();
+  }
+  function win(){ addScore(); sfx.win(); flashMsg("燈亮了！✨"); setTimeout(() => { if (!G.over) next(); }, 800); }
+  function pt(e){ const r = svg.getBoundingClientRect(), vb = svg.viewBox.baseVal;
+    const s = Math.min(r.width / vb.width, r.height / vb.height), ox = (r.width - vb.width * s) / 2, oy = (r.height - vb.height * s) / 2;
     return {x:(e.clientX - r.left - ox) / s, y:(e.clientY - r.top - oy) / s}; }
-  function down(e){
-    if (G.over) return;
-    const t = e.target; if (!t.classList || !t.classList.contains("src") || t.dataset.used) return;
-    const w = WIRES.find(x => x.k === t.dataset.k);
-    drag = {k:w.k, x0:+t.getAttribute("cx"), y0:+t.getAttribute("cy"), src:t,
-      line:el("path", {d:"", stroke:w.stroke ? "#bbb" : w.color, "stroke-width":12, fill:"none", "stroke-linecap":"round"})};
-    if (w.stroke) drag.inner = el("path", {d:"", stroke:w.color, "stroke-width":8, fill:"none", "stroke-linecap":"round"});
-    svg.setPointerCapture && svg.setPointerCapture(e.pointerId); sfx.tap();
-  }
-  function path(x0, y0, x1, y1){ const mx = (x0 + x1) / 2; return `M${x0},${y0} C${mx},${y0} ${mx},${y1} ${x1},${y1}`; }
-  function move(e){ if (!drag) return; const p = pt(e); const d = path(drag.x0, drag.y0, p.x, p.y); drag.line.setAttribute("d", d); if (drag.inner) drag.inner.setAttribute("d", d); }
-  function up(e){
-    if (!drag) return; const p = pt(e);
-    let hit = null;
-    svg.querySelectorAll(".dst").forEach(d => { const dx = p.x - d.getAttribute("cx"), dy = p.y - d.getAttribute("cy"); if (dx * dx + dy * dy < 34 * 34 && !d.dataset.used) hit = d; });
-    if (hit && hit.dataset.k === drag.k){
-      const d = path(drag.x0, drag.y0, +hit.getAttribute("cx"), +hit.getAttribute("cy"));
-      drag.line.setAttribute("d", d); if (drag.inner) drag.inner.setAttribute("d", d);
-      hit.dataset.used = drag.src.dataset.used = 1; sfx.ok(); done++;
-      if (done === 3){
-        const b = svg.querySelector("#bulbIc"); b.style.opacity = 1; b.style.filter = "drop-shadow(0 0 12px gold)";
-        addScore(); sfx.win(); flashMsg("燈亮了！✨"); setTimeout(() => { if (!G.over) round(); }, 700);
-      }
+  function path(a, b){ const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
+    return Math.abs(a.x - b.x) > Math.abs(a.y - b.y) ? `M${a.x},${a.y} C${mx},${a.y} ${mx},${b.y} ${b.x},${b.y}` : `M${a.x},${a.y} C${a.x},${my} ${b.x},${my} ${b.x},${b.y}`; }
+  function cable(c){ const g = {o:el("path", {d:"", stroke:c.stroke ? "#999" : c.color, "stroke-width":12, fill:"none", "stroke-linecap":"round"})};
+    if (c.stroke) g.i = el("path", {d:"", stroke:c.color, "stroke-width":7, fill:"none", "stroke-linecap":"round"});
+    g.set = d => { g.o.setAttribute("d", d); if (g.i) g.i.setAttribute("d", d); };
+    g.remove = () => { g.o.remove(); if (g.i) g.i.remove(); };
+    terms.forEach(t => svg.appendChild(t.node)); return g; }
+  function findTerm(p, except){ return terms.find(t => t !== except && !t.used && (p.x - t.x) ** 2 + (p.y - t.y) ** 2 < 32 * 32); }
+  svg.addEventListener("pointerdown", e => {
+    if (G.over || !round) return;
+    const t = terms.find(x => x.node === e.target); if (!t || t.used) return;
+    if (!round.anySrc && !t.src) return;
+    const c = t.kind === "w" ? WIRES.find(w => w.k === t.k) : t.kind === "L" ? WIRES[0] : t.kind === "N" ? WIRES[1] : {color:"#d33"};
+    drag = {a:t, g:cable(c)}; sfx.tap();
+  });
+  svg.addEventListener("pointermove", e => { if (drag) drag.g.set(path(drag.a, pt(e))); });
+  svg.addEventListener("pointerup", e => {
+    if (!drag) return; const d = drag; drag = null;
+    const b = findTerm(pt(e), d.a);
+    if (!b){ d.g.remove(); return; }
+    const r = round.check(d.a, b);
+    d.g.remove();
+    if (r.ok){
+      const g = cable(r.color); g.set(path(d.a, b)); d.a.used = b.used = true;
+      edges.push({key:[d.a.kind, b.kind].sort().join("-")}); sfx.ok();
+      if (edges.length === round.need) round.done();
     } else {
-      drag.line.remove(); if (drag.inner) drag.inner.remove();
-      if (hit){ sfx.bad(); svg.classList.remove("shake"); void svg.offsetWidth; svg.classList.add("shake"); flashMsg("接錯了！再看一次名稱"); }
+      sfx.bad(); svg.classList.remove("shake"); void svg.offsetWidth; svg.classList.add("shake"); flashMsg(r.msg);
     }
-    drag = null;
-  }
-  svg.addEventListener("pointerdown", down); svg.addEventListener("pointermove", move);
-  svg.addEventListener("pointerup", up); svg.addEventListener("pointercancel", () => { if (drag){ drag.line.remove(); if (drag.inner) drag.inner.remove(); drag = null; } });
-  round();
+  });
+  svg.addEventListener("pointercancel", () => { if (drag){ drag.g.remove(); drag = null; } });
+  next();
 }
 
 // ================= 資訊：程式機器人 =================
@@ -548,41 +624,112 @@ function mazeGame(){
 }
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
-// ================= 餐飲：漢堡大師 =================
-const ING = {
-  bb:{name:"下層麵包", c:"#e3a857", h:2.2, r:"0 0 1.2rem 1.2rem"},
-  pt:{name:"漢堡肉", c:"#7a4425", h:1.8},
-  lt:{name:"生菜", c:"#5fbf4a", h:1.0},
-  ch:{name:"起司", c:"#ffcc33", h:.8},
-  tm:{name:"番茄", c:"#e8463a", h:1.0},
-  tb:{name:"上層麵包", c:"#e9a24a", h:2.8, r:"3rem 3rem .5rem .5rem"},
-};
-function burgerGame(){
+// ================= 餐飲：中餐小廚神（刀工 → 火候 → 調味） =================
+const SEAS = ["鹽", "糖", "醬油", "蔥花", "蒜末", "辣椒"];
+const DISHES = [
+  {name:"番茄炒蛋", em:"🍅", cut:"番茄", cutEm:"🍅", col:"#e8463a", need:["鹽", "糖", "蔥花"]},
+  {name:"青椒炒肉絲", em:"🫑", cut:"青椒", cutEm:"🫑", col:"#3fa34d", need:["醬油", "鹽", "蒜末"]},
+  {name:"蛋炒飯", em:"🍚", cut:"青蔥", cutEm:"🌿", col:"#7cc46a", need:["鹽", "醬油"], note:"顧客備註：不要蔥花"},
+  {name:"宮保雞丁", em:"🌶️", cut:"雞肉", cutEm:"🍗", col:"#f0b48a", need:["醬油", "糖", "辣椒", "蒜末"]},
+];
+function cookGame(){
   const A = $("#gArea");
-  A.innerHTML = `<div id="ticket"><h4>🧾 顧客點單</h4><ol id="olist"></ol></div><div id="plate"></div>
-    <div id="ings">${["bb","pt","lt","ch","tm","tb"].map(k => `<button data-k="${k}"><i style="background:${ING[k].c}"></i>${ING[k].name}</button>`).join("")}</div>`;
-  let order, step;
-  function newOrder(){
-    const mid = shuffle(["pt","lt","ch","tm"]).slice(0, 2 + (Math.random() * 3 | 0));
-    if (!mid.includes("pt")) mid[0] = "pt";
-    order = ["bb", ...mid, "tb"]; step = 0;
-    $("#olist").innerHTML = order.map((k, i) => `<li>${ING[k].name}</li>`).join("");
-    $("#plate").innerHTML = "";
+  A.innerHTML = `<div id="dish"><span class="em" id="dEm"></span><div><div class="nm" id="dName"></div><div id="dNote" style="color:var(--red);font-weight:700;font-size:1.1rem"></div></div>
+      <div id="steps"><span>①刀工</span><span>②火候</span><span>③調味</span></div></div>
+    <div id="stage"></div><div id="act"></div>`;
+  let order = shuffle(DISHES.slice()), di = 0, dish, q, raf = 0;
+  G.cleanup = () => cancelAnimationFrame(raf);
+  function steps(i){ [...$("#steps").children].forEach((s, k) => s.className = k < i ? "ok" : k === i ? "on" : ""); }
+  function newDish(){
+    dish = order[di++ % order.length]; q = 3;
+    $("#dEm").textContent = dish.em; $("#dName").textContent = dish.name; $("#dNote").textContent = dish.note || "";
+    stepCut();
   }
-  A.querySelectorAll("#ings button").forEach(b => b.onclick = () => {
-    if (G.over) return; const k = b.dataset.k;
-    if (k === order[step]){
-      const ly = document.createElement("div"); ly.className = "layer";
-      ly.style.background = ING[k].c; ly.style.height = ING[k].h + "rem"; if (ING[k].r) ly.style.borderRadius = ING[k].r;
-      if (k === "lt") ly.style.width = "88%";
-      $("#plate").appendChild(ly); $("#olist").children[step].classList.add("ok"); step++; sfx.tap();
-      if (step === order.length){ addScore(); sfx.ok(); flashMsg("出餐！👍"); setTimeout(() => { if (!G.over) newOrder(); }, 550); }
-    } else {
-      sfx.bad(); const pl = $("#plate"); pl.classList.remove("shake"); void pl.offsetWidth; pl.classList.add("shake");
-      flashMsg("順序錯了，重做！"); step = 0; setTimeout(() => { pl.innerHTML = ""; [...$("#olist").children].forEach(li => li.classList.remove("ok")); }, 300);
-    }
-  });
-  newOrder();
+  // ---- ① 刀工：抓準時機切在虛線上 ----
+  function stepCut(){
+    steps(0);
+    const lines = [22, 40, 58, 76];
+    $("#stage").innerHTML = `<div id="stageTip">刀子對準<b style="color:var(--red)">紅色虛線</b>時按「切！」</div>
+      <div id="board"><div id="veg" style="background:${dish.col}"><span>${dish.cutEm}</span></div>
+      ${lines.map((x, i) => `<div class="cutl" id="cl${i}" style="left:${x}%"></div>`).join("")}<div id="knife">🔪</div></div>`;
+    $("#act").innerHTML = `<button class="btn big" id="cutBtn">切！</button>`;
+    let k = 0, good = 0, x = 5, dir = 1, last = performance.now(), busy = false;
+    const speed = 42 + di * 4;  // %／秒，越後面越快
+    const mark = () => { [...document.querySelectorAll(".cutl")].forEach((l, i) => l.classList.toggle("on", i === k)); };
+    mark();
+    const loop = now => {
+      const dt = (now - last) / 1000; last = now;
+      x += dir * speed * dt; if (x > 92){ x = 92; dir = -1; } if (x < 5){ x = 5; dir = 1; }
+      const kn = $("#knife"); if (kn) kn.style.left = x + "%";
+      if (!G.over) raf = requestAnimationFrame(loop);
+    };
+    raf = requestAnimationFrame(loop);
+    $("#cutBtn").onclick = () => {
+      if (G.over || busy || k >= lines.length) return;
+      const l = $("#cl" + k), d = Math.abs(x - lines[k]);
+      if (d <= 4){ good++; l.classList.add("good"); sfx.ok(); } else { l.classList.add("bad"); sfx.bad(); }
+      k++; mark();
+      if (k === lines.length){
+        busy = true; cancelAnimationFrame(raf);
+        if (good < 3) q -= good === 0 ? 2 : 1;
+        flashMsg(good >= 3 ? "刀工漂亮！" : `切準 ${good}/4，再加油！`);
+        setTimeout(() => { if (!G.over) stepFire(); }, 700);
+      }
+    };
+  }
+  // ---- ② 火候：按住加火，維持在綠色區 ----
+  function stepFire(){
+    steps(1);
+    $("#stage").innerHTML = `<div id="stageTip">按住「加火」，讓火力停在<b style="color:var(--green)">綠色區</b></div>
+      <div id="gauge"><div id="zone"></div><div id="heat"></div></div><div id="wok">🍳</div>
+      <div id="flame">🔥</div><div id="prgWrap"><div id="prg"></div></div><div id="prgTxt">翻炒進度</div>`;
+    $("#act").innerHTML = `<button class="btn big" id="fireBtn">🔥 按住加火</button>`;
+    let heat = 20, hold = false, inZone = 0, last = performance.now(), done = false;
+    const fb = $("#fireBtn");
+    const on = e => { e.preventDefault(); hold = true; }, off = () => { hold = false; };
+    fb.addEventListener("pointerdown", on); fb.addEventListener("pointerup", off); fb.addEventListener("pointerleave", off); fb.addEventListener("pointercancel", off);
+    const loop = now => {
+      const dt = Math.min(.05, (now - last) / 1000); last = now;
+      heat += (hold ? 60 : -38) * dt; heat = Math.max(0, heat);
+      const z = heat >= 55 && heat <= 80;
+      if (z) inZone += dt;
+      if (heat > 96){ q -= 1; heat = 30; sfx.bad(); flashMsg("燒焦了！火太大 😱"); }
+      const h = $("#heat"); if (!h) return;
+      h.style.height = Math.min(100, heat) + "%"; h.style.background = z ? "#1f9a4c" : heat > 80 ? "#C42628" : "#F0AA1E";
+      $("#prg").style.width = Math.min(100, inZone / 2.5 * 100) + "%";
+      $("#wok").style.transform = z ? `rotate(${Math.sin(now / 60) * 10}deg)` : "none";
+      $("#flame").style.transform = `scale(${0.5 + heat / 80})`;
+      if (inZone >= 2.5 && !done){ done = true; sfx.ok(); flashMsg("火候剛好！"); setTimeout(() => { if (!G.over) stepSeason(); }, 600); return; }
+      if (!G.over) raf = requestAnimationFrame(loop);
+    };
+    raf = requestAnimationFrame(loop);
+  }
+  // ---- ③ 調味：看食譜和顧客備註，選對調味料 ----
+  function stepSeason(){
+    steps(2);
+    const got = new Set();
+    $("#stage").innerHTML = `<div id="stageTip">照<b>食譜</b>加調味料（記得看顧客備註！）</div>
+      <div id="recipe"><b>📖 ${dish.name} 食譜</b><div>${dish.name === "蛋炒飯" ? "鹽、醬油、蔥花" : dish.need.join("、")}</div>
+      ${dish.note ? `<div style="color:var(--red);margin-top:.4rem">⚠️ ${dish.note}</div>` : ""}</div>
+      <div id="pot">${dish.em}</div>`;
+    $("#act").innerHTML = shuffle(SEAS.slice()).map(s => `<button class="seas" data-s="${s}">${s}</button>`).join("");
+    $("#act").querySelectorAll(".seas").forEach(b => b.onclick = () => {
+      if (G.over || got.has(b.dataset.s)) return;
+      const s = b.dataset.s;
+      if (dish.need.includes(s)){
+        got.add(s); b.classList.add("ok"); sfx.ok();
+        if (got.size === dish.need.length){
+          q = Math.max(1, q); addScore(); sfx.win();
+          flashMsg(`出菜！${"★".repeat(q)}${"☆".repeat(3 - q)}`);
+          setTimeout(() => { if (!G.over) newDish(); }, 900);
+        }
+      } else {
+        q -= 1; sfx.bad(); b.classList.remove("shake"); void b.offsetWidth; b.classList.add("shake");
+        flashMsg(s === "蔥花" && dish.note ? "顧客說不要蔥花！" : `${dish.name}不用加${s}`);
+      }
+    });
+  }
+  newDish();
 }
 
 // ================= 職人屬性 =================
